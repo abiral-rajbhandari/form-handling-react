@@ -15,7 +15,9 @@
   border-radius: 16px;
 }
 
-input {
+input[type="text"],
+input[type="email"],
+input[type="password"] {
   width: 100%;
   padding: 10px;
   border-radius: 10px;
@@ -27,6 +29,12 @@ input {
 .password-container {
   display: flex;
   flex-direction: column;
+  gap: 8px;
+}
+
+.checkbox-container {
+  display: flex;
+  align-items: center;
   gap: 8px;
 }
 
