@@ -8,8 +8,9 @@ function ReactForm() {
     password: "",
     checkbox: false,
   });
-  const [errors, setErrors] = useState();
+  const [errors, setErrors] = useState({});
 
+  // ** onChange Event: When user types something
   // Get the value that the user typed. Then, update the state variable
   const handleChange = (e) => {
     // ** Key Concepts: **
@@ -26,10 +27,11 @@ function ReactForm() {
     // setFormData({ ...formData, [name]: value });
   };
 
+  // ** onSubmit Event: When user submits the formData
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    // Input Validation
+    // ** Input Validation: Frontend
     let errorMessage = {}; // Save error messages in an object for the each input elements and store the object in a state variable
 
     // Validate/ Check username
@@ -58,6 +60,19 @@ function ReactForm() {
 
     // Update the errors state variable with the error message
     setErrors(errorMessage);
+
+    // Returns an array containing all the keys (property names) inside the object "errorMessage" 
+    if(Object.keys(errorMessage).length === 0) {
+      alert("Form submitted!")
+    }
+
+    // Clear the form after submition
+    setFormData({
+    username: "",
+    email: "",
+    password: "",
+    checkbox: false,
+  })
   };
 
   return (
