@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./ReactForm.css";
+// import axios from "axios";
 
 function ReactForm() {
   const [formData, setFormData] = useState({
@@ -10,10 +11,10 @@ function ReactForm() {
   });
   const [errors, setErrors] = useState({});
 
-  // ** onChange Event: When user types something
+  // ** onChange Event: When user types something ** //
   // Get the value that the user typed. Then, update the state variable
   const handleChange = (e) => {
-    // ** Key Concepts: **
+    // ** Key Concepts: ** //
     // htmlFor connects label and input using input id
     // id attribute in input: Identifies a specific element.
     // The name attribute in input: Identifies the input field when submitted form data.
@@ -27,11 +28,11 @@ function ReactForm() {
     // setFormData({ ...formData, [name]: value });
   };
 
-  // ** onSubmit Event: When user submits the formData
-  const handleSubmit = (e) => {
+  // ** onSubmit Event: When user submits the formData ** //
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // ** Input Validation: Frontend
+    // ** Input Validation: Frontend ** //
     let errorMessage = {}; // Save error messages in an object for the each input elements and store the object in a state variable
 
     // Validate/ Check username
@@ -61,18 +62,27 @@ function ReactForm() {
     // Update the errors state variable with the error message
     setErrors(errorMessage);
 
-    // Returns an array containing all the keys (property names) inside the object "errorMessage" 
-    if(Object.keys(errorMessage).length === 0) {
-      alert("Form submitted!")
+    // Returns an array containing all the keys (property names) inside the object "errorMessage"
+    if (Object.keys(errorMessage).length === 0) {
+      return;
     }
 
-    // Clear the form after submition
-    setFormData({
-    username: "",
-    email: "",
-    password: "",
-    checkbox: false,
-  })
+    // ** API POST Request: Send data to the backend ** //
+    // try {
+    //   const response = await axios.post("API_URL", formData);
+
+    //   alert(response.data.message);
+
+    //   // Clear the form after submition
+    //   setFormData({
+    //     username: "",
+    //     email: "",
+    //     password: "",
+    //     checkbox: false,
+    //   });
+    // } catch (error) {
+    //   setErrors(error.response.data.message);
+    // }
   };
 
   return (
